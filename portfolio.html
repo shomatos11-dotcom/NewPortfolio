@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - ZarMetik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen decoration-inherit">
+  <header class="flex items-center justify-between h-[100px] py-7 px-5 bg-gray-800">
+    <img src="./62a74dd1223343fbc2207d00.png" width="50px" alt="">
+  </header>
+  <div class="flex">
+    <div class="w-64 h-[900px] bg-gray-800 p-4 flex flex-col items-center">
+      <aside class="w-60 bg-gray-800 p-5 flex flex-col items-center fixed">
+        <img src="zarmetik.jpg" alt="Profile" class="w-32 h-32 rounded-full shadow-lg shadow-blue-800" />
+        <h2 class="mt-4 text-xl font-bold text-blue-400 text-center">ZarMetik</h2>
+        <p class="text-green-200 font-bold">Web Developer</p>
+
+        <nav class="mt-10 space-y-3 w-full">
+          <a href="index.html" class="flex items-center px-4 py-2 hover:bg-gray-700 rounded transition-all text-white">
+            <span>🏠</span><span class="ml-2">Home</span>
+          </a>
+          <a href="about.html" class="flex items-center px-4 py-2 hover:bg-gray-700 rounded transition-all text-white">
+            <span>👤</span><span class="ml-2">About</span>
+          </a>
+          <a href="portfolio.html"
+            class="flex items-center px-4 py-2 hover:bg-gray-700 rounded transition-all text-white">
+            <span>📁</span><span class="ml-2">Portfolio</span>
+          </a>
+        </nav>
+      </aside>
+    </div>
+    <main class="flex-1 flex justify-center items-start py-12 px-4">
+      <div class="w-full max-w-7xl">
+        <div data-aos="zoom-out-right" data-aos-duration="3000"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div
+            class="bg-[#232b36] rounded-2xl shadow-lg shadow-pink-500/30 p-4 flex flex-col items-center transition-transform hover:-translate-y-2 cursor-pointer card"
+            data-img="10-uyga_vazifa.png">
+            <img src="cs.png" alt="CS2" class="rounded-xl mb-4 w-full h-44 object-cover" />
+            <span class="block text-pink-400 text-xl font-bold tracking-wide text-center">WEBSITE CS2</span>
+          </div>
+          <div data-aos="fade-down" data-aos-duration="3000"
+            class="bg-[#232b36] rounded-2xl shadow-lg shadow-pink-500/30 p-4 flex flex-col items-center transition-transform hover:-translate-y-2 cursor-pointer card"
+            data-img="Cofeee.png">
+            <img src="br.png" alt="Coffee" class="rounded-xl mb-4 w-full h-44 object-cover" />
+            <span class="block text-pink-400 text-xl font-bold tracking-wide text-center">WEBSITE Coffee</span>
+          </div>
+          <div data-aos="zoom-out-left" data-aos-duration="3000"
+            class="bg-[#232b36] rounded-2xl shadow-lg shadow-pink-500/30 p-4 flex flex-col items-center transition-transform hover:-translate-y-2 cursor-pointer card"
+            data-img="vrrrr.png">
+            <img src="vr.png" alt="Doctor" class="rounded-xl mb-4 w-full h-44 object-cover" />
+            <span class="block text-pink-400 text-xl font-bold tracking-wide text-center">WEBSITE Doctor</span>
+          </div>
+          <div data-aos="zoom-in-right" data-aos-duration="3000" class="bg-[#232b36] rounded-2xl shadow-lg shadow-pink-500/30 p-4 flex flex-col items-center transition-transform hover:-translate-y-2 cursor-pointer card"
+            data-img="pubg.png">
+            <img src="pubg.png" alt="Pubg" class="rounded-xl mb-4 w-full h-44 object-cover" />
+            <span class="block text-pink-400 text-xl font-bold tracking-wide text-center">WEBSITE Pubg</span>
+          </div>
+          <div data-aos="fade-up" data-aos-duration="3000"
+            class="bg-[#232b36] rounded-2xl shadow-lg shadow-pink-500/30 p-4 flex flex-col items-center transition-transform hover:-translate-y-2 cursor-pointer card"
+            data-img="b.png">
+            <img src="b.png" alt="Mars Shop" class="rounded-xl mb-4 w-full h-44 object-cover" />
+            <span class="block text-pink-400 text-xl font-bold tracking-wide text-center">WEBSITE Mars Shop</span>
+          </div>
+          <div data-aos="zoom-in-left" data-aos-duration="3000"
+            class="bg-[#232b36] rounded-2xl shadow-lg shadow-pink-500/30 p-4 flex flex-col items-center transition-transform hover:-translate-y-2 cursor-pointer card"
+            data-img="efood.png">
+            <img src="e.png" alt="Eshop" class="rounded-xl mb-4 w-full h-44 object-cover" />
+            <span class="block text-pink-400 text-xl font-bold tracking-wide text-center">WEBSITE Eshop</span>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="image-modal"
+      class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden transition-opacity duration-300 opacity-0">
+      <span id="close-modal"
+        class="absolute top-6 right-10 text-white text-4xl cursor-pointer select-none">&times;</span>
+      <img id="modal-img" src="" alt="Full"
+        class="max-h-[80vh] max-w-[90vw] rounded-2xl shadow-2xl border-4 border-pink-400 transform scale-90 transition-all duration-300 opacity-0" />
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', function () {
+        const imgSrc = this.getAttribute('data-img');
+        const modal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+        modalImg.src = imgSrc;
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+          modal.classList.remove('opacity-0');
+          modalImg.classList.remove('opacity-0', 'scale-90');
+          modalImg.classList.add('opacity-100', 'scale-100');
+        }, 10);
+      });
+    });
+
+    document.getElementById('close-modal').onclick = function () {
+      closeModal();
+    };
+
+    document.getElementById('image-modal').onclick = function (e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    };
+
+    function closeModal() {
+      const modal = document.getElementById('image-modal');
+      const modalImg = document.getElementById('modal-img');
+      modal.classList.add('opacity-0');
+      modalImg.classList.remove('opacity-100', 'scale-100');
+      modalImg.classList.add('opacity-0', 'scale-90');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modalImg.src = '';
+      }, 300);
+    }
+  </script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
